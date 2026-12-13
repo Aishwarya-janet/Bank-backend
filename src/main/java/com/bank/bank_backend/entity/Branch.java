@@ -42,4 +42,12 @@ public class Branch {
     public String getState() { return state; }
     public String getAddress() { return address; }
     public String getPhone() { return phone; }
+    
+    public void setBranchCode(String branchCode) { this.branchCode = branchCode; }
+    public void setBranchName(String branchName) { this.branchName = branchName; }
+    public void setIfscCode(String ifscCode) { this.ifscCode = ifscCode; }
+    public void setCity(String city) { this.city = city; }
+    public void setState(String state) { this.state = state; }
+    public void setAddress(String address) { this.address = address; }
+    public void setPhone(String phone) { this.phone = phone; }
 }
