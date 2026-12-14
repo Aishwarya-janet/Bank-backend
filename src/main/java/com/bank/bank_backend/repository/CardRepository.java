@@ -12,5 +12,9 @@ public interface CardRepository extends JpaRepository<Card, Long> {
 
     boolean existsByCardNumber(String cardNumber);
 
+    boolean existsByAccount_Id(Long accountId);
+
+    boolean existsByOwner_Id(Long userId);
+
     List<Card> findAllByOwner_Id(Long userId);
 }

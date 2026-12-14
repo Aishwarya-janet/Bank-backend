@@ -65,6 +65,12 @@ public class CardService {
             }
         }
 
+        if (linkedAccount != null && cardRepository.existsByAccount_Id(linkedAccount.getId())) {
+            throw new IllegalArgumentException(
+                    "Card already exists for account: " + linkedAccount.getAccountNumber()
+            );
+        }
+
         BigDecimal initialCardBalance = BigDecimal.ZERO;
         if (request.amount() != null && request.amount().compareTo(BigDecimal.ZERO) > 0) {
             initialCardBalance = request.amount().setScale(2, RoundingMode.HALF_UP);
@@ -76,6 +82,7 @@ public class CardService {
                 accountRepository.save(linkedAccount);
             }
         }
+
 
         String cardHolder = customerRepository.findByUser_Id(userId)
                 .map(c -> (c.getFirstName() + " " + c.getLastName()).trim())
